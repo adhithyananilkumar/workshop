@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Hello World</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Fredoka+One&display=swap');
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #0f0c29;
+      overflow: hidden;
+      font-family: 'Fredoka One', cursive, sans-serif;
+    }
+
+    .bg {
+      position: fixed;
+      inset: 0;
+      background: linear-gradient(270deg, #ff0080, #ff8c00, #ffe100, #00e5ff, #7b2ff7, #ff0080);
+      background-size: 400% 400%;
+      animation: gradientShift 8s ease infinite;
+      z-index: 0;
+    }
+
+    @keyframes gradientShift {
+      0%   { background-position: 0% 50%; }
+      50%  { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    .bubbles {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    .bubble {
+      position: absolute;
+      bottom: -120px;
+      border-radius: 50%;
+      opacity: 0.35;
+      animation: rise linear infinite;
+    }
+
+    @keyframes rise {
+      0%   { transform: translateY(0) scale(1);   opacity: 0.35; }
+      80%  { opacity: 0.25; }
+      100% { transform: translateY(-110vh) scale(1.4); opacity: 0; }
+    }
+
+    .card {
+      position: relative;
+      z-index: 10;
+      background: rgba(255, 255, 255, 0.12);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 2px solid rgba(255, 255, 255, 0.3);
+      border-radius: 32px;
+      padding: 60px 80px;
+      text-align: center;
+      box-shadow:
+        0 8px 60px rgba(0,0,0,0.4),
+        0 0 80px rgba(255,255,255,0.08) inset;
+      animation: cardPop 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+    }
+
+    @keyframes cardPop {
+      0%   { transform: scale(0.4) rotate(-6deg); opacity: 0; }
+      100% { transform: scale(1) rotate(0deg);   opacity: 1; }
+    }
+
+    .title {
+      font-size: clamp(3rem, 10vw, 7rem);
+      letter-spacing: 4px;
+      background: linear-gradient(90deg, #ff6ec7, #ffe600, #00e5ff, #7b2ff7, #ff6ec7);
+      background-size: 300%;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      animation: textShimmer 4s linear infinite, bounce 2s ease-in-out infinite;
+      text-shadow: none;
+      line-height: 1.1;
+    }
+
+    @keyframes textShimmer {
+      0%   { background-position: 0%; }
+      100% { background-position: 300%; }
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0);   }
+      50%       { transform: translateY(-12px); }
+    }
+
+    .subtitle {
+      margin-top: 18px;
+      font-size: clamp(1rem, 3vw, 1.6rem);
+      color: rgba(255, 255, 255, 0.88);
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      animation: fadeSlideUp 1s 0.5s ease both;
+    }
+
+    @keyframes fadeSlideUp {
+      0%   { opacity: 0; transform: translateY(20px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+
+    .emojis {
+      margin-top: 28px;
+      font-size: clamp(1.8rem, 5vw, 3rem);
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+      animation: fadeSlideUp 1s 0.9s ease both;
+    }
+
+    .emojis span {
+      display: inline-block;
+      animation: spin 3s linear infinite;
+    }
+    .emojis span:nth-child(1) { animation-duration: 3s; }
+    .emojis span:nth-child(2) { animation-duration: 4s; animation-direction: reverse; }
+    .emojis span:nth-child(3) { animation-duration: 2.5s; }
+    .emojis span:nth-child(4) { animation-duration: 5s; animation-direction: reverse; }
+    .emojis span:nth-child(5) { animation-duration: 3.5s; }
+
+    @keyframes spin {
+      0%   { transform: rotate(0deg) scale(1); }
+      50%  { transform: rotate(180deg) scale(1.3); }
+      100% { transform: rotate(360deg) scale(1); }
+    }
+
+    .dots {
+      position: absolute;
+      inset: 0;
+      border-radius: 32px;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .dot {
+      position: absolute;
+      border-radius: 50%;
+      animation: floatDot ease-in-out infinite;
+    }
+
+    @keyframes floatDot {
+      0%, 100% { transform: translateY(0); }
+      50%       { transform: translateY(-18px); }
+    }
+
+    .stars-layer {
+      position: fixed;
+      inset: 0;
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    .star {
+      position: absolute;
+      background: white;
+      border-radius: 50%;
+      animation: twinkle ease-in-out infinite;
+    }
+
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.1; transform: scale(0.8); }
+      50%       { opacity: 0.9; transform: scale(1.2); }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="bg"></div>
+
+  <div class="stars-layer" id="stars"></div>
+
+  <!-- Floating bubbles -->
+  <div class="bubbles" id="bubbles"></div>
+
+  <!-- Main card -->
+  <div class="card">
+    <div class="dots" id="dots"></div>
+
+    <h1 class="title">Hello World!</h1>
+    <p class="subtitle">✨ Welcome to the colorful AJCE✨</p>
+
+    <div class="emojis">
+      <span>🌈</span>
+      <span>🎨</span>
+      <span>🌟</span>
+      <span>🎉</span>
+      <span>🚀</span>
+    </div>
+  </div>
+
+  <script>
+    // Generate twinkling stars
+    const starsContainer = document.getElementById('stars');
+    for (let i = 0; i < 120; i++) {
+      const star = document.createElement('div');
+      star.className = 'star';
+      const size = Math.random() * 3 + 1;
+      star.style.cssText = `
+        width: ${size}px;
+        height: ${size}px;
+        top: ${Math.random() * 100}%;
+        left: ${Math.random() * 100}%;
+        animation-duration: ${Math.random() * 3 + 1.5}s;
+        animation-delay: ${Math.random() * 4}s;
+      `;
+      starsContainer.appendChild(star);
+    }
+
+    // Generate floating bubbles
+    const bubbleColors = [
+      '#ff6ec7','#ffe600','#00e5ff','#7b2ff7',
+      '#ff4040','#00ffb0','#ff8c00','#40c4ff'
+    ];
+    const bubblesContainer = document.getElementById('bubbles');
+    for (let i = 0; i < 22; i++) {
+      const b = document.createElement('div');
+      b.className = 'bubble';
+      const size = Math.random() * 100 + 40;
+      b.style.cssText = `
+        width: ${size}px;
+        height: ${size}px;
+        left: ${Math.random() * 100}%;
+        background: ${bubbleColors[Math.floor(Math.random() * bubbleColors.length)]};
+        animation-duration: ${Math.random() * 10 + 8}s;
+        animation-delay: ${Math.random() * 8}s;
+      `;
+      bubblesContainer.appendChild(b);
+    }
+
+    // Generate decorative dots inside card
+    const dotsContainer = document.getElementById('dots');
+    const dotColors = ['#ff6ec7','#ffe600','#00e5ff','#7b2ff7','#ff4040','#00ffb0'];
+    for (let i = 0; i < 12; i++) {
+      const d = document.createElement('div');
+      d.className = 'dot';
+      const size = Math.random() * 14 + 6;
+      d.style.cssText = `
+        width: ${size}px;
+        height: ${size}px;
+        top: ${Math.random() * 100}%;
+        left: ${Math.random() * 100}%;
+        background: ${dotColors[i % dotColors.length]};
+        opacity: 0.5;
+        animation-duration: ${Math.random() * 3 + 2}s;
+        animation-delay: ${Math.random() * 2}s;
+      `;
+      dotsContainer.appendChild(d);
+    }
+  </script>
+</body>
+</html>
